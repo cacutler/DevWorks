@@ -27,15 +27,18 @@ A software developer and client portal made with Laravel and Vue.
 **Users:**
 
 - ID
-- Name
+- First Name
+- Middle Name
+- Last Name
 - Email
 - Username
 - Password
 - Role (client, software developer, and admin)
 - Pay rate/price range?
-- Skills?
-- Goals?
-- Profile picture?
+- Skills
+- Goals
+- Profile picture
+- Price/Pay range/rate
 
 **Requests:**
 
@@ -44,7 +47,7 @@ A software developer and client portal made with Laravel and Vue.
 - Software Developer User ID
 - Project Request Title
 - Project Request Description
-- Price/pay range?
+- Price/pay range/rate
 
 **Testimonials:**
 
@@ -59,4 +62,4 @@ A software developer and client portal made with Laravel and Vue.
 - Client User ID
 - Software Developer User ID
 - Review Message
-- Review Rating?
+- Review Rating
