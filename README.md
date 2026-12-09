@@ -34,11 +34,10 @@ A software developer and client portal made with Laravel and Vue.
 - Username
 - Password
 - Role (client, software developer, and admin)
-- Pay rate/price range?
+- Pay rate/price range
 - Skills
 - Goals
 - Profile picture
-- Price/Pay range/rate
 
 **Requests:**
 
