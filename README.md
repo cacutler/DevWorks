@@ -31,13 +31,13 @@ A software developer and client portal made with Laravel and Vue.
 - Middle Name
 - Last Name
 - Email
+- Phone Number
 - Username
 - Password
 - Role (client, software developer, and admin)
-- Pay rate/price range
+- Pay rate/price range (upper and lower)
 - Skills
 - Goals
-- Profile picture
 
 **Requests:**
 
