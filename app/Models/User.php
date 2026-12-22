@@ -17,18 +17,18 @@ use App\UserRole;
  * @property string $last_name
  * @property string $email
  * @property Carbon|null $email_verified_at
- * @property string $phone
+ * @property string|null $phone
  * @property string $username
  * @property string $password
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
  * @property UserRole $role
- * @property float $pay_rate
- * @property float $lower_pay_range
- * @property float $upper_pay_range
- * @property string $skills
- * @property string $goals
+ * @property float|null $pay_rate
+ * @property float|null $lower_pay_range
+ * @property float|null $upper_pay_range
+ * @property string|null $skills
+ * @property string|null $goals
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at

@@ -20,7 +20,7 @@ return new class extends Migration {
             $table->enum('role', ['client', 'software developer', 'admin'])->default('client');
             $table->decimal('pay_rate', 5, 2)->nullable();
             $table->decimal('lower_pay_range', 7, 2)->nullable();
-            $table->decimal('upper_pay_range', 7, 2)->nullable;
+            $table->decimal('upper_pay_range', 7, 2)->nullable();
             $table->text('skills')->nullable();
             $table->text('goals')->nullable();
             $table->rememberToken();
