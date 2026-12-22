@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 /**
  * @property int $id
@@ -12,7 +12,12 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-class Testimonials extends Model
-{
-    //
+#[Fillable(['client_id', 'developer_id', 'message'])]
+class Testimonials extends Model {
+    public function client(): BelongsTo {
+        return $this->belongsTo(User::class, 'client_id');
+    }
+    public function developer(): BelongsTo {
+        return $this->belongsTo(User::class, 'developer_id');
+    }
 }
