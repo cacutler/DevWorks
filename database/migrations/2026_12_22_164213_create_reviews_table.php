@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('client_id')->constrained()->cascadeOnDelete();
             $table->foreignId('developer_id')->constrained()->cascadeOnDelete();
             $table->text('message');
-            $table->tinyInteger('rating');
+            $table->tinyInteger('rating')->nullable();
             $table->timestamps();
         });
     }
