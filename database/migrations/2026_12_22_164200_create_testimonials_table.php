@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('client_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('developer_id')->constrained()->cascadeOnDelete();
+            $table->text('message');
             $table->timestamps();
         });
     }

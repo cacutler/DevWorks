@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('requests', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('client_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('developer_id')->constrained()->nullable()->nullOnDelete();
+            $table->string('project_title');
+            $table->text('project_description')->nullable();
+            $table->decimal('lower_bound', 7, 2)->nullable();
+            $table->decimal('upper_bound', 7, 2)->nullable();
+            $table->decimal('pay_rate', 5, 2)->nullable();
             $table->timestamps();
         });
     }
