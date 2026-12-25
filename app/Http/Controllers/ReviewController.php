@@ -31,8 +31,8 @@ class ReviewController extends Controller {
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id) {
-        //
+    public function edit(string $id): Response {
+        return Inertia::render('reviews/edit');
     }
     /**
      * Update the specified resource in storage.
