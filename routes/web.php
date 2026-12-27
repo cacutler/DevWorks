@@ -1,11 +1,9 @@
 <?php
-
 use App\Http\Controllers\RequestsController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\TestimonialController;
 use Illuminate\Support\Facades\Route;
-
-Route::inertia('/', 'Welcome')->name('home');
+Route::inertia('/', 'Home')->name('home');
 Route::middleware(['auth'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
 });
