@@ -49,11 +49,6 @@ const mainNavItems = computed<NavItem[]>(() => {
             title: 'Testimonials',
             href: TestimonialController.index().url,
             icon: MessageSquare,
-        },
-        {
-            title: 'Requests',
-            href: RequestsController.index().url,
-            icon: Handshake,
         }
     );
 
