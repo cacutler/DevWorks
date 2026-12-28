@@ -34,7 +34,7 @@ const user = computed(() => page.props.auth.user);
         <Heading
             variant="small"
             title="Profile"
-            description="Update your name and email address"
+            description="Update your name, username, and contact details"
         />
 
         <Form
@@ -43,17 +43,72 @@ const user = computed(() => page.props.auth.user);
             v-slot="{ errors, processing }"
         >
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="first_name">First name</Label>
                 <Input
-                    id="name"
+                    id="first_name"
                     class="mt-1 block w-full"
-                    name="name"
-                    :default-value="user.name"
+                    name="first_name"
+                    :default-value="user.first_name"
                     required
-                    autocomplete="name"
-                    placeholder="Full name"
+                    autocomplete="given-name"
+                    placeholder="First name"
                 />
-                <InputError class="mt-2" :message="errors.name" />
+                <InputError class="mt-2" :message="errors.first_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="middle_name">Middle name</Label>
+                <Input
+                    id="middle_name"
+                    class="mt-1 block w-full"
+                    name="middle_name"
+                    :default-value="user.middle_name"
+                    autocomplete="additional-name"
+                    placeholder="Middle name (optional)"
+                />
+                <InputError class="mt-2" :message="errors.middle_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="last_name">Last name</Label>
+                <Input
+                    id="last_name"
+                    class="mt-1 block w-full"
+                    name="last_name"
+                    :default-value="user.last_name"
+                    required
+                    autocomplete="family-name"
+                    placeholder="Last name"
+                />
+                <InputError class="mt-2" :message="errors.last_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="username">Username</Label>
+                <Input
+                    id="username"
+                    class="mt-1 block w-full"
+                    name="username"
+                    :default-value="user.username"
+                    required
+                    autocomplete="username"
+                    placeholder="Username"
+                />
+                <InputError class="mt-2" :message="errors.username" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="phone">Phone</Label>
+                <Input
+                    id="phone"
+                    type="tel"
+                    class="mt-1 block w-full"
+                    name="phone"
+                    :default-value="user.phone ?? ''"
+                    autocomplete="tel"
+                    placeholder="Phone number (optional)"
+                />
+                <InputError class="mt-2" :message="errors.phone" />
             </div>
 
             <div class="grid gap-2">

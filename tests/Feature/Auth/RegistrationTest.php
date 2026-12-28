@@ -14,12 +14,26 @@ test('registration screen can be rendered', function () {
 
 test('new users can register', function () {
     $response = $this->post(route('register.store'), [
-        'name' => 'Test User',
+        'first_name' => 'Test',
+        'middle_name' => 'Middle',
+        'last_name' => 'User',
+        'username' => 'test-user',
         'email' => 'test@example.com',
+        'role' => 'software developer',
         'password' => 'password',
         'password_confirmation' => 'password',
     ]);
 
+    $response->assertSessionHasNoErrors();
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+
+    $this->assertDatabaseHas('users', [
+        'first_name' => 'Test',
+        'middle_name' => 'Middle',
+        'last_name' => 'User',
+        'username' => 'test-user',
+        'role' => 'software developer',
+        'email' => 'test@example.com',
+    ]);
 });

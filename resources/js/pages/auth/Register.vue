@@ -33,18 +33,87 @@ defineOptions({
     >
         <div class="grid gap-6">
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="first_name">First name</Label>
                 <Input
-                    id="name"
+                    id="first_name"
                     type="text"
                     required
                     v-focus
                     :tabindex="1"
-                    autocomplete="name"
-                    name="name"
-                    placeholder="Full name"
+                    autocomplete="given-name"
+                    name="first_name"
+                    placeholder="First name"
                 />
-                <InputError :message="errors.name" />
+                <InputError :message="errors.first_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="middle_name">Middle name <span class="text-muted-foreground">(optional)</span></Label>
+                <Input
+                    id="middle_name"
+                    type="text"
+                    :tabindex="2"
+                    autocomplete="additional-name"
+                    name="middle_name"
+                    placeholder="Middle name"
+                />
+                <InputError :message="errors.middle_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="last_name">Last name</Label>
+                <Input
+                    id="last_name"
+                    type="text"
+                    required
+                    :tabindex="3"
+                    autocomplete="family-name"
+                    name="last_name"
+                    placeholder="Last name"
+                />
+                <InputError :message="errors.last_name" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="username">Username</Label>
+                <Input
+                    id="username"
+                    type="text"
+                    required
+                    :tabindex="4"
+                    autocomplete="username"
+                    name="username"
+                    placeholder="username"
+                />
+                <InputError :message="errors.username" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="role">Account type</Label>
+                <select
+                    id="role"
+                    name="role"
+                    required
+                    :tabindex="5"
+                    class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                    <option value="client">Client</option>
+                    <option value="software developer">Software developer</option>
+                </select>
+                <InputError :message="errors.role" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="phone">Phone <span class="text-muted-foreground">(optional)</span></Label>
+                <Input
+                    id="phone"
+                    type="tel"
+                    :tabindex="6"
+                    autocomplete="tel"
+                    name="phone"
+                    placeholder="Phone number"
+                />
+                <InputError :message="errors.phone" />
             </div>
 
             <div class="grid gap-2">
@@ -53,7 +122,7 @@ defineOptions({
                     id="email"
                     type="email"
                     required
-                    :tabindex="2"
+                    :tabindex="7"
                     autocomplete="email"
                     name="email"
                     placeholder="email@example.com"
@@ -66,7 +135,7 @@ defineOptions({
                 <PasswordInput
                     id="password"
                     required
-                    :tabindex="3"
+                    :tabindex="8"
                     autocomplete="new-password"
                     name="password"
                     placeholder="Password"
@@ -80,7 +149,7 @@ defineOptions({
                 <PasswordInput
                     id="password_confirmation"
                     required
-                    :tabindex="4"
+                    :tabindex="9"
                     autocomplete="new-password"
                     name="password_confirmation"
                     placeholder="Confirm password"
@@ -92,7 +161,7 @@ defineOptions({
             <Button
                 type="submit"
                 class="mt-2 w-full"
-                tabindex="5"
+                tabindex="10"
                 :disabled="processing"
                 data-test="register-user-button"
             >
@@ -106,7 +175,7 @@ defineOptions({
             <TextLink
                 :href="login()"
                 class="underline underline-offset-4"
-                :tabindex="6"
+                :tabindex="11"
                 >Log in</TextLink
             >
         </div>

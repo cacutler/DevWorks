@@ -18,8 +18,12 @@ test('profile information can be updated', function () {
     $response = $this
         ->actingAs($user)
         ->patch(route('profile.update'), [
-            'name' => 'Test User',
+            'first_name' => 'Test',
+            'middle_name' => 'Middle',
+            'last_name' => 'User',
+            'username' => 'updated-user',
             'email' => 'test@example.com',
+            'phone' => '5551234567',
         ]);
 
     $response
@@ -28,7 +32,12 @@ test('profile information can be updated', function () {
 
     $user->refresh();
 
-    expect($user->name)->toBe('Test User');
+    expect($user->first_name)->toBe('Test');
+    expect($user->middle_name)->toBe('Middle');
+    expect($user->last_name)->toBe('User');
+    expect($user->username)->toBe('updated-user');
+    expect($user->full_name)->toBe('Test Middle User');
+    expect($user->phone)->toBe('5551234567');
     expect($user->email)->toBe('test@example.com');
     expect($user->email_verified_at)->toBeNull();
 });
@@ -39,7 +48,10 @@ test('email is stored in lowercase so the user can still log in', function () {
     $this
         ->actingAs($user)
         ->patch(route('profile.update'), [
-            'name' => 'Test User',
+            'first_name' => $user->first_name,
+            'middle_name' => $user->middle_name,
+            'last_name' => $user->last_name,
+            'username' => $user->username,
             'email' => 'Test@Example.com',
         ])
         ->assertSessionHasNoErrors();
@@ -65,7 +77,10 @@ test('email must be unique regardless of case', function () {
         ->actingAs($user)
         ->from(route('profile.edit'))
         ->patch(route('profile.update'), [
-            'name' => 'Test User',
+            'first_name' => $user->first_name,
+            'middle_name' => $user->middle_name,
+            'last_name' => $user->last_name,
+            'username' => $user->username,
             'email' => 'Taken@Example.com',
         ]);
 
@@ -80,7 +95,10 @@ test('email verification status is unchanged when the email address is unchanged
     $response = $this
         ->actingAs($user)
         ->patch(route('profile.update'), [
-            'name' => 'Test User',
+            'first_name' => $user->first_name,
+            'middle_name' => $user->middle_name,
+            'last_name' => $user->last_name,
+            'username' => $user->username,
             'email' => $user->email,
         ]);
 
