@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { BookOpen, ClipboardList, FolderGit2, LayoutGrid, MessageSquare, Star } from '@lucide/vue';
+import { BookOpen, ClipboardList, FolderGit2, LayoutGrid, MessageSquare, Star, Handshake } from '@lucide/vue';
 import RequestsController from '@/actions/App/Http/Controllers/RequestsController';
 import ReviewController from '@/actions/App/Http/Controllers/ReviewController';
 import TestimonialController from '@/actions/App/Http/Controllers/TestimonialController';
@@ -50,23 +50,15 @@ const mainNavItems = computed<NavItem[]>(() => {
             href: TestimonialController.index().url,
             icon: MessageSquare,
         },
+        {
+            title: 'Requests',
+            href: RequestsController.index().url,
+            icon: Handshake,
+        }
     );
 
     return items;
 });
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
 </script>
 
 <template>
@@ -88,7 +80,6 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
             <NavUser />
         </SidebarFooter>
     </Sidebar>

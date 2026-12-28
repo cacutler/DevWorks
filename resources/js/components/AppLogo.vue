@@ -2,7 +2,7 @@
 import { usePage } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 
-const name = usePage().props.name;
+const name = "DevWorks";
 </script>
 
 <template>
