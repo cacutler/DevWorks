@@ -6,13 +6,9 @@ import ReviewController from '@/actions/App/Http/Controllers/ReviewController';
 import TestimonialController from '@/actions/App/Http/Controllers/TestimonialController';
 import { Button } from '@/components/ui/button';
 import { dashboard, login, register } from '@/routes';
-
 const user = computed(() => usePage().props.auth.user);
 const isSignedIn = computed(() => user.value !== null);
-const canUseRequests = computed(
-    () => user.value?.role === 'client' || user.value?.role === 'software developer',
-);
-
+const canUseRequests = computed(() => user.value?.role === 'client' || user.value?.role === 'software developer');
 const features = [
     {
         title: 'Project requests',
@@ -50,10 +46,8 @@ const visibleFeatures = computed(() =>
     ),
 );
 </script>
-
 <template>
     <Head title="Home" />
-
     <div class="min-h-screen bg-background text-foreground">
         <header class="border-b">
             <nav
@@ -87,7 +81,6 @@ const visibleFeatures = computed(() =>
                 </div>
             </nav>
         </header>
-
         <main>
             <section class="mx-auto grid w-full max-w-6xl gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
                 <div class="space-y-7">
@@ -121,7 +114,6 @@ const visibleFeatures = computed(() =>
                         </template>
                     </div>
                 </div>
-
                 <div class="grid gap-4 sm:grid-cols-2">
                     <article class="rounded-2xl border bg-card p-6 shadow-sm sm:translate-y-5">
                         <p class="text-sm font-medium text-muted-foreground">01 · Connect</p>
@@ -159,7 +151,6 @@ const visibleFeatures = computed(() =>
                     </article>
                 </div>
             </section>
-
             <section class="border-t bg-muted/30">
                 <div class="mx-auto w-full max-w-6xl px-4 py-14 md:px-8 md:py-20">
                     <div class="mb-8 max-w-2xl space-y-3">
@@ -190,7 +181,6 @@ const visibleFeatures = computed(() =>
                 </div>
             </section>
         </main>
-
         <footer class="border-t">
             <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between md:px-8">
                 <p>DevWorks · A place for good work to happen.</p>

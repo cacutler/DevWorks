@@ -1,61 +1,47 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { BookOpen, ClipboardList, FolderGit2, LayoutGrid, MessageSquare, Star, Handshake } from '@lucide/vue';
+import { ClipboardList, LayoutGrid, MessageSquare, Star } from '@lucide/vue';
 import RequestsController from '@/actions/App/Http/Controllers/RequestsController';
 import ReviewController from '@/actions/App/Http/Controllers/ReviewController';
 import TestimonialController from '@/actions/App/Http/Controllers/TestimonialController';
 import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
-import {
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarHeader,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-} from '@/components/ui/sidebar';
+import {Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem} from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
-
 const user = computed(() => usePage().props.auth.user);
 const mainNavItems = computed<NavItem[]>(() => {
     const items: NavItem[] = [
         {
             title: 'Dashboard',
             href: dashboard(),
-            icon: LayoutGrid,
-        },
+            icon: LayoutGrid
+        }
     ];
-
     if (user.value?.role === 'client' || user.value?.role === 'software developer') {
         items.push({
             title: 'Requests',
             href: RequestsController.index().url,
-            icon: ClipboardList,
+            icon: ClipboardList
         });
     }
-
     items.push(
         {
             title: 'Reviews',
             href: ReviewController.index().url,
-            icon: Star,
+            icon: Star
         },
         {
             title: 'Testimonials',
             href: TestimonialController.index().url,
-            icon: MessageSquare,
+            icon: MessageSquare
         }
     );
-
     return items;
 });
 </script>
-
 <template>
     <Sidebar collapsible="icon" variant="inset">
         <SidebarHeader>
@@ -63,19 +49,17 @@ const mainNavItems = computed<NavItem[]>(() => {
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
                         <Link :href="dashboard()">
-                            <AppLogo />
+                            <AppLogo/>
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarHeader>
-
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="mainNavItems"/>
         </SidebarContent>
-
         <SidebarFooter>
-            <NavUser />
+            <NavUser/>
         </SidebarFooter>
     </Sidebar>
     <slot />
