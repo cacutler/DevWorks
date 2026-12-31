@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('phone', 20)->nullable()->unique();
-            $table->string('username');
+            $table->string('username')->unique();
             $table->string('password');
             $table->enum('role', ['client', 'software developer', 'admin'])->default('client');
             $table->decimal('pay_rate', 5, 2)->nullable();
